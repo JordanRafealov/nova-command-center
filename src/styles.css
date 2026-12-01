@@ -1918,10 +1918,80 @@ main,
 }
 
 /* Inbox */
-.mv-inbox {
+.mv-inbox-wrap {
   width: 100%;
   max-width: 540px;
-  height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reply-typer {
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(100, 112, 255, 0.09), rgba(100, 112, 255, 0.03));
+  border: 1px solid rgba(100, 112, 255, 0.24);
+  box-shadow: 0 18px 40px -24px rgba(100, 112, 255, 0.7);
+}
+
+.reply-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+}
+
+.reply-to {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reply-to b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.reply-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6470ff, #22d3ee);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+}
+
+.reply-text {
+  margin-top: 10px;
+  min-height: 3.1em;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.reply-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #22d3ee;
+  animation: caret 1s steps(1) infinite;
+}
+
+.bento-inbox .tile-visual {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.mv-inbox {
+  width: 100%;
+  flex: 1;
+  min-height: 236px;
+  max-height: 340px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2136,8 +2206,12 @@ main,
 /* Orbit */
 .mv-orbit {
   position: relative;
-  width: 190px;
-  height: 190px;
+  width: 168px;
+  height: 168px;
+}
+
+.bento-market .tile-visual {
+  min-height: 204px;
 }
 
 .orbit-ring {
@@ -2150,19 +2224,19 @@ main,
 }
 
 .ring-a {
-  --r: 58px;
+  --r: 46px;
   --dur: 22s;
-  width: 116px;
-  height: 116px;
-  margin: -58px 0 0 -58px;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
 }
 
 .ring-b {
-  --r: 94px;
+  --r: 78px;
   --dur: 34s;
-  width: 188px;
-  height: 188px;
-  margin: -94px 0 0 -94px;
+  width: 156px;
+  height: 156px;
+  margin: -78px 0 0 -78px;
   animation-direction: reverse;
 }
 
@@ -2231,13 +2305,13 @@ main,
   left: 50%;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  margin: -27px 0 0 -27px;
-  border-radius: 17px;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 14px;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 22px;
+  font-size: 19px;
   background: linear-gradient(135deg, #6470ff, #22d3ee);
   box-shadow: 0 0 0 6px rgba(100, 112, 255, 0.1), 0 10px 40px -6px rgba(100, 112, 255, 0.8);
   animation: core 4s ease-in-out infinite;
@@ -2450,7 +2524,11 @@ main,
     min-height: 170px;
   }
   .mv-inbox {
-    height: 270px;
+    flex: none;
+    height: 236px;
+  }
+  .reply-text {
+    min-height: 4.65em;
   }
   .mv-report {
     grid-template-columns: 1fr;

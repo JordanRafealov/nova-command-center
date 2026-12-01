@@ -19,6 +19,61 @@ const MAILS = [
   ['Hana Ito', 'Loved the proposal!', 'HI'],
 ];
 
+const REPLIES = [
+  ['Priya Shah', 'Absolutely, renewing Q1 now. Updated retainer is attached.'],
+  ['Leo Martin', "Of course. I've sent a Net-15 invoice to your inbox."],
+  ['Northwind Co.', 'Welcome aboard! Your onboarding pack is on its way.'],
+  ['Ava Chen', 'Great question. Pro is $79/mo and covers all 12 agents.'],
+];
+
+function ReplyTyper() {
+  const ref = useRef(null);
+  const active = useActive(ref);
+  const [idx, setIdx] = useState(0);
+  const [n, setN] = useState(0);
+  const [to, text] = REPLIES[idx % REPLIES.length];
+
+  useEffect(() => {
+    if (!active) return undefined;
+    if (n < text.length) {
+      const id = setTimeout(() => setN((x) => x + 1), 26 + Math.random() * 38);
+      return () => clearTimeout(id);
+    }
+    const id = setTimeout(() => {
+      setIdx((i) => i + 1);
+      setN(0);
+    }, 1900);
+    return () => clearTimeout(id);
+  }, [active, n, text]);
+
+  const shown = active || n > 0 ? text.slice(0, n) : text;
+  const sent = shown.length === text.length;
+
+  return (
+    <div className="reply-typer" ref={ref}>
+      <div className="reply-head mono">
+        <span className="reply-dot" />
+        <span className="reply-to">
+          Replying to <b>{to}</b>
+        </span>
+        <span className={`st ${sent ? 'st-done' : 'st-draft'}`}>
+          {sent ? (
+            <>
+              <Check size={11} /> Sent
+            </>
+          ) : (
+            'Writing'
+          )}
+        </span>
+      </div>
+      <p className="reply-text">
+        {shown}
+        {!sent && <span className="reply-caret" aria-hidden />}
+      </p>
+    </div>
+  );
+}
+
 function InboxVisual() {
   const ref = useRef(null);
   const active = useActive(ref);
@@ -45,7 +100,9 @@ function InboxVisual() {
   }, [active]);
 
   return (
-    <div className="mv-inbox" ref={ref}>
+    <div className="mv-inbox-wrap">
+      <ReplyTyper />
+      <div className="mv-inbox" ref={ref}>
       <AnimatePresence initial={false}>
         {items.map(({ m, id, state }) => (
           <motion.div
@@ -83,6 +140,7 @@ function InboxVisual() {
           </motion.div>
         ))}
       </AnimatePresence>
+      </div>
     </div>
   );
 }
