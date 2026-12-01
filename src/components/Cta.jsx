@@ -97,7 +97,7 @@ export default function Cta() {
                       cy="22"
                       r="20"
                       fill="none"
-                      stroke="#9D6BFF"
+                      stroke="#6470ff"
                       strokeWidth="2"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}

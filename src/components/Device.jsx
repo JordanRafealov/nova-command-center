@@ -52,13 +52,13 @@ function MiniChart() {
       <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden>
         <defs>
           <linearGradient id="dev-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#9D6BFF" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#9D6BFF" stopOpacity="0" />
+            <stop offset="0" stopColor="#6470ff" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#6470ff" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="dev-line" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#7B4DFF" />
-            <stop offset="0.85" stopColor="#B593FF" />
-            <stop offset="1" stopColor="#FF6A1F" />
+            <stop offset="0" stopColor="#4f55f5" />
+            <stop offset="0.85" stopColor="#7f9bff" />
+            <stop offset="1" stopColor="#22d3ee" />
           </linearGradient>
         </defs>
         {[50, 100, 150].map((y) => (

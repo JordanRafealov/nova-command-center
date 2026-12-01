@@ -139,8 +139,8 @@ function RevenueVisual() {
       <svg viewBox="0 0 180 70" className="rev-svg" aria-hidden>
         <defs>
           <linearGradient id="rev-a" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#9D6BFF" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#9D6BFF" stopOpacity="0" />
+            <stop offset="0" stopColor="#6470ff" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#6470ff" stopOpacity="0" />
           </linearGradient>
         </defs>
         <motion.path
@@ -153,14 +153,14 @@ function RevenueVisual() {
         <motion.path
           d={d}
           fill="none"
-          stroke="#B08CFF"
+          stroke="#8f9aff"
           strokeWidth="2"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: inView ? 1 : 0 }}
           transition={{ duration: 1.6, ease: EASE }}
         />
-        <circle cx="180" cy="6" r="3.5" fill="#FF6A1F" className="rev-dot" />
+        <circle cx="180" cy="6" r="3.5" fill="#22d3ee" className="rev-dot" />
       </svg>
     </div>
   );

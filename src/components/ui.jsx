@@ -67,7 +67,7 @@ export function TiltCard({ children, className = '', max = 5, glow = true, ...re
   const sry = useSpring(ry, { stiffness: 160, damping: 20, mass: 0.6 });
   const mx = useMotionValue(50);
   const my = useMotionValue(50);
-  const glowBg = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(157,107,255,0.16), transparent 45%)`;
+  const glowBg = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(100, 112, 255,0.16), transparent 45%)`;
   const glowOpacity = useSpring(0, { stiffness: 200, damping: 30 });
 
   const onMove = (e) => {
@@ -122,8 +122,8 @@ export function Wordmark({ size = 18 }) {
       <svg width={size * 1.15} height={size * 1.15} viewBox="0 0 64 64" aria-hidden>
         <defs>
           <linearGradient id="wm-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#9D6BFF" />
-            <stop offset="1" stopColor="#FF6A1F" />
+            <stop offset="0" stopColor="#6470ff" />
+            <stop offset="1" stopColor="#22d3ee" />
           </linearGradient>
         </defs>
         <rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="rgba(245,243,238,0.18)" strokeWidth="3" />

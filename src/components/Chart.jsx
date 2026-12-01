@@ -123,14 +123,14 @@ export default function RevenueChart({ dataset }) {
         <svg width={size.w} height={size.h} role="img" aria-label={`${target.caption}: total $${target.total.toLocaleString('en-US')}`}>
           <defs>
             <linearGradient id="chart-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#9D6BFF" stopOpacity="0.38" />
-              <stop offset="0.6" stopColor="#9D6BFF" stopOpacity="0.08" />
-              <stop offset="1" stopColor="#9D6BFF" stopOpacity="0" />
+              <stop offset="0" stopColor="#6470ff" stopOpacity="0.38" />
+              <stop offset="0.6" stopColor="#6470ff" stopOpacity="0.08" />
+              <stop offset="1" stopColor="#6470ff" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="chart-line" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#6E45E8" />
-              <stop offset="0.7" stopColor="#B08CFF" />
-              <stop offset="1" stopColor="#FF8A4C" />
+              <stop offset="0" stopColor="#464ce0" />
+              <stop offset="0.7" stopColor="#8f9aff" />
+              <stop offset="1" stopColor="#3ddcf2" />
             </linearGradient>
             <filter id="chart-glow" x="-10%" y="-30%" width="120%" height="160%">
               <feGaussianBlur stdDeviation="6" />
@@ -170,7 +170,7 @@ export default function RevenueChart({ dataset }) {
 
           <g clipPath="url(#chart-clip)">
             <path d={area} fill="url(#chart-area)" />
-            <path d={line} fill="none" stroke="#9D6BFF" strokeWidth="6" opacity="0.35" filter="url(#chart-glow)" />
+            <path d={line} fill="none" stroke="#6470ff" strokeWidth="6" opacity="0.35" filter="url(#chart-glow)" />
             <path d={line} fill="none" stroke="url(#chart-line)" strokeWidth="2.5" strokeLinecap="round" />
           </g>
 
@@ -181,14 +181,14 @@ export default function RevenueChart({ dataset }) {
               transition={{ delay: reduce ? 0 : 1.6, duration: 0.5 }}
             >
               <circle cx={last[0]} cy={last[1]} r="12" className="chart-pulse" />
-              <circle cx={last[0]} cy={last[1]} r="5" fill="#FF6A1F" stroke="#050508" strokeWidth="2" />
+              <circle cx={last[0]} cy={last[1]} r="5" fill="#22d3ee" stroke="#050508" strokeWidth="2" />
             </motion.g>
           )}
 
           {hp && (
             <g pointerEvents="none">
               <line x1={hp[0]} x2={hp[0]} y1={pad.t} y2={pad.t + ih} className="chart-cross" />
-              <circle cx={hp[0]} cy={hp[1]} r="6" fill="#050508" stroke="#C9B0FF" strokeWidth="2.5" />
+              <circle cx={hp[0]} cy={hp[1]} r="6" fill="#050508" stroke="#b4bcff" strokeWidth="2.5" />
             </g>
           )}
         </svg>
