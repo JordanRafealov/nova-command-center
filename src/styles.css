@@ -614,7 +614,7 @@ main,
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding-top: clamp(124px, 11vw, 156px);
+  padding-top: clamp(124px, 10vw, 140px);
 }
 
 .hero-copy {
@@ -676,7 +676,7 @@ main,
 .hero-stage {
   position: relative;
   max-width: 1160px;
-  margin-top: clamp(52px, 5vw, 72px);
+  margin-top: clamp(52px, 4vw, 56px);
 }
 
 .hero-device-wrap {
@@ -1179,7 +1179,7 @@ main,
 }
 .s-root.is-compact .s-grid {
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: minmax(240px, 1fr) max-content;
 }
 .s-root.is-compact .s-card {
   padding: 24px 26px;

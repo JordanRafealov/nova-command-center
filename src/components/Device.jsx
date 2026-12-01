@@ -106,7 +106,7 @@ function Screen({ compact }) {
   const ref = useRef(null);
   const inView = useInView(ref, { margin: '-10% 0px' });
   const reduce = useReducedMotion();
-  const feed = useFeed(inView && !reduce, compact ? 4 : 5);
+  const feed = useFeed(inView && !reduce, compact ? 2 : 5);
 
   const kpis = [
     { label: 'Revenue today', value: metrics.revenue, fmt: fmtMoney, delta: '+12.4%' },
@@ -224,7 +224,7 @@ export default function Device() {
 
   const compact = w > 0 && w < 600;
   const DW = compact ? 720 : 1200;
-  const DH = compact ? 940 : 750;
+  const DH = compact ? 1100 : 750;
   const scale = w ? w / DW : 0;
 
   return (
