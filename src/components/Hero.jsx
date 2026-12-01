@@ -1,6 +1,7 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Device from './Device.jsx';
+import DemoModal from './DemoModal.jsx';
 import { Arrow, EASE, Play, scrollToId } from './ui.jsx';
 
 const word = {
@@ -22,12 +23,12 @@ function Words({ text, offset = 0, className }) {
 }
 
 export default function Hero() {
-  const deviceRef = useRef(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: deviceRef, offset: ['start end', 'center center'] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [22, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.9, 1]);
-  const glow = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const { scrollY } = useScroll();
+  const rotateX = useTransform(scrollY, [0, 520], reduce ? [0, 0] : [12, 0]);
+  const scale = useTransform(scrollY, [0, 520], reduce ? [1, 1] : [0.95, 1]);
+  const glow = useTransform(scrollY, [0, 520], [0.55, 1]);
 
   return (
     <section className="hero" id="top">
@@ -74,7 +75,7 @@ export default function Hero() {
           <button className="btn btn-primary btn-lg" onClick={() => scrollToId('cta')}>
             Get early access <Arrow />
           </button>
-          <button className="btn btn-ghost btn-lg" onClick={() => scrollToId('dashboard')}>
+          <button className="btn btn-ghost btn-lg" onClick={() => setDemoOpen(true)} aria-haspopup="dialog">
             <span className="play-badge">
               <Play />
             </span>
@@ -91,15 +92,15 @@ export default function Hero() {
         </motion.p>
       </div>
 
-      <div className="container hero-stage" ref={deviceRef}>
+      <div className="container hero-stage">
         <motion.div
           className="hero-device-wrap"
-          initial={{ opacity: 0, y: 80 }}
+          initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.45 }}
         >
           <motion.div className="hero-device-glow" style={{ opacity: glow }} aria-hidden />
-          <motion.div style={{ rotateX, scale, transformPerspective: 1800, transformOrigin: '50% 100%' }}>
+          <motion.div style={{ rotateX, scale, transformPerspective: 1600, transformOrigin: '50% 0%' }}>
             <motion.div
               animate={reduce ? undefined : { y: [0, -12, 0] }}
               transition={{ duration: 7, ease: 'easeInOut', repeat: Infinity }}
@@ -110,6 +111,7 @@ export default function Hero() {
           <div className="hero-device-shadow" aria-hidden />
         </motion.div>
       </div>
+      <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
     </section>
   );
 }
