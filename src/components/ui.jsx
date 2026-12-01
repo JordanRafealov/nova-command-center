@@ -67,7 +67,8 @@ export function TiltCard({ children, className = '', max = 5, glow = true, ...re
   const sry = useSpring(ry, { stiffness: 160, damping: 20, mass: 0.6 });
   const mx = useMotionValue(50);
   const my = useMotionValue(50);
-  const glowBg = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(100, 112, 255,0.16), transparent 45%)`;
+  const glowBg = useMotionTemplate`radial-gradient(400px circle at ${mx}% ${my}%, rgba(100,112,255,0.22), rgba(34,211,238,0.07) 42%, transparent 70%)`;
+  const ringBg = useMotionTemplate`radial-gradient(240px circle at ${mx}% ${my}%, rgba(150,160,255,0.9), rgba(34,211,238,0.45) 40%, transparent 72%)`;
   const glowOpacity = useSpring(0, { stiffness: 200, damping: 30 });
 
   const onMove = (e) => {
@@ -97,6 +98,7 @@ export function TiltCard({ children, className = '', max = 5, glow = true, ...re
       {...rest}
     >
       {glow && <motion.div aria-hidden className="tilt-glow" style={{ background: glowBg, opacity: glowOpacity }} />}
+      {glow && <motion.div aria-hidden className="tilt-glow tilt-ring" style={{ background: ringBg, opacity: glowOpacity }} />}
       {children}
     </motion.div>
   );

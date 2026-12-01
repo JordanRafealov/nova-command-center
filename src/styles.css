@@ -1844,6 +1844,14 @@ main,
   pointer-events: none;
 }
 
+.tilt-glow.tilt-ring {
+  z-index: 3;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
 .tile {
   flex: 1;
   display: flex;
